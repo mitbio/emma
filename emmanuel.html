@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page Design</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    width: 100%;
+    overflow: hidden; /* Prevents scroll if content fits exactly */
+}
+
+.container {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+/* --- Left Section Styling --- */
+.left-section {
+    flex: 1;
+    background-color: #0088ff; /* Matches the blue in image */
+    padding: 50px 60px;
+    position: relative;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.hero-content {
+    margin-top: 40px;
+    max-width: 450px;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.hero-content p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    line-height: 1.6;
+}
+
+/* Floating 3D Illustration */
+.illustration {
+    position: absolute;
+    top: 50%;
+    right: -50px; /* Pulls it slightly off screen to match design */
+    transform: translateY(-50%);
+    width: 500px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.illustration img {
+    width: 100%;
+    object-fit: contain;
+}
+
+/* Login As Profiles */
+.login-as-label {
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.user-cards {
+    display: flex;
+    gap: 20px;
+}
+
+.user-card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 130px;
+    position: relative;
+    color: #333;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.user-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.user-card img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    object-fit: cover;
+}
+
+.user-info {
+    text-align: center;
+}
+
+.user-info h3 {
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.user-info span {
+    font-size: 11px;
+    color: #888;
+}
+
+/* --- Right Section Styling --- */
+.right-section {
+    flex: 1;
+    background-color: #f9faff; /* Very light grey/white */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-container {
+    background: white;
+    width: 500px;
+    padding: 50px;
+    border-radius: 40px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.welcome-text {
+    font-size: 14px;
+    color: #555;
+    font-weight: 500;
+}
+
+.header h2 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.no-account {
+    font-size: 13px;
+    color: #888;
+}
+
+.no-account a {
+    color: #0088ff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Social Buttons */
+.social-login {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.google-btn {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #f0f4f9;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    color: #555;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.google-btn img {
+    width: 18px;
+}
+
+.social-icons {
+    flex: 1;
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn {
+    flex: 1;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    background: #f0f4f9;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover, .google-btn:hover {
+    background: #e2e6ea;
+}
+
+/* Form Inputs */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #0088ff;
+}
+
+.forgot-pass {
+    text-align: right;
+    margin-bottom: 25px;
+}
+
+.forgot-pass a {
+    color: #0088ff;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.signin-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #0088ff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 136, 255, 0.3);
+}
+
+.signin-btn:hover {
+    background-color: #0066cc;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .left-section {
+        min-height: 400px;
+        overflow: hidden;
+    }
+    
+    .illustration {
+        width: 300px;
+        top: 20%;
+        right: -20px;
+    }
+    
+    .right-section {
+        padding: 40px 20px;
+    }
+    
+    .login-container {
+        width: 100%;
+        box-shadow: none;
+        padding: 0;
+    }
+}
+</style>
+    <div class="container">
+        
+        <div class="left-section">
+            <div class="logo">Your Logo</div>
+            
+            <div class="hero-content">
+                <h1>Sign in to <br> Lorem Ipsum is simply</h1>
+                <p>Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+            </div>
+
+            <div class="illustration">
+                <img src="https://cdn3d.iconscout.com/3d/premium/thumb/rocket-3d-icon-download-in-png-blend-fbx-gltf-file-formats--startup-launch-business-science-space-pack-icons-4899732.png" alt="Rocket Illustration">
+            </div>
+
+            <div class="login-as-wrapper">
+                <p class="login-as-label">Login as</p>
+                <div class="user-cards">
+                    <div class="user-card">
+                        <div class="card-close"><i class="fa-regular fa-circle-xmark"></i></div>
+                        <img src="https://i.pravatar.cc/150?img=11" alt="John">
+                        <div class="user-info">
+                            <h3>John peter</h3>
+                            <span>Active 1 days ago</span>
+                        </div>
+                    </div>
+                    <div class="user-card">
+                        <div class="card-close"><i class="fa-regular fa-circle-xmark"></i></div>
+                        <img src="https://i.pravatar.cc/150?img=5" alt="Alina">
+                        <div class="user-info">
+                            <h3>Alina shmen</h3>
+                            <span>Active 4 days ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-section">
+            <div class="login-container">
+                <div class="header">
+                    <div>
+                        <span class="welcome-text">Welcome to LOREM</span>
+                        <h2>Sign in</h2>
+                    </div>
+                    <div class="no-account">
+                        <span>No Account ?</span>
+                        <a href="#">Sign up</a>
+                    </div>
+                </div>
+
+                <div class="social-login">
+                    <button class="google-btn">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="G">
+                        Sign in with Google
+                    </button>
+                    <div class="social-icons">
+                        <button class="icon-btn fb"><i class="fa-brands fa-facebook-f"></i></button>
+                        <button class="icon-btn apple"><i class="fa-brands fa-apple"></i></button>
+                    </div>
+                </div>
+
+                <form>
+                    <div class="input-group">
+                        <label>Enter your username or email address</label>
+                        <input type="text" placeholder="Username or email address">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Enter your Password</label>
+                        <input type="password" placeholder="Password">
+                    </div>
+
+                    <div class="forgot-pass">
+                        <a href="#">Forgot Password</a>
+                    </div>
+
+                    <button type="submit" class="signin-btn">Sign in</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
